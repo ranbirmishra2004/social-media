@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spice Harmony - Indian Restaurant</title>
+  </head>
+  <style>
+    body {
+  background: #000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ff3429 0%, #e7ff10 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+  animation: slideDown 0.6s ease-out;
+}
+
+.header h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+  font-size: 1.1em;
+  opacity: 0.9;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+.filter-btn {
+  padding: 10px 25px;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: white;
+  color: #ff6b35;
+  transform: scale(1.05);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.menu-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  opacity: 1;
+}
+
+.menu-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.item-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.item-content {
+  padding: 20px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.item-name {
+  font-size: 1.4em;
+  color: #333;
+  font-weight: 700;
+}
+
+.item-price {
+  font-size: 1.3em;
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.item-category {
+  display: inline-block;
+  background: #ffe6d5;
+  color: #ff6b35;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.item-description {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.add-btn:active {
+  transform: scale(0.98);
+}
+
+.cart-section {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.cart-section:hover {
+  transform: scale(1.05);
+}
+
+.cart-count {
+  background: #ff6b35;
+  color: white;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9em;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  animation: slideDown 0.3s ease;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: 700;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.cart-item-price {
+  color: #ff6b35;
+  font-weight: 700;
+}
+
+.quantity-control {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.qty-btn {
+  background: #f0f0f0;
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+  background: #ff6b35;
+  color: white;
+}
+
+.remove-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #ff5252;
+}
+
+.cart-empty {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}
+
+.cart-total {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #f0f0f0;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+}
+
+.close-modal {
+  float: right;
+  font-size: 2em;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-modal:hover {
+  color: #333;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2em;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+  }
+
+  .cart-section {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+  </style>
+  <body>
+    <div class="cart-section" id="cartIcon">
+      🛒 Cart
+      <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <div class="container">
+      <div class="header">
+        <h1>🍛 Spice Harmony</h1>
+        <p>Authentic Indian Cuisine</p>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="curries">Curries</button>
+        <button class="filter-btn" data-filter="tandoori">
+          Tandoori & Grilled
+        </button>
+        <button class="filter-btn" data-filter="rice">Rice & Bread</button>
+        <button class="filter-btn" data-filter="vegetarian">
+          Vegetarian & Snacks
+        </button>
+        <button class="filter-btn" data-filter="desserts">
+          Desserts & Drinks
+        </button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Menu items will be generated here -->
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeCart">&times;</span>
+        <div class="modal-header">🛒 Your Cart</div>
+        <div id="cartItems">
+          <!-- Cart items will be displayed here -->
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none">
+          <span>Total:</span>
+          <span id="totalPrice">₹0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+    <script>
+const menuItems = [
+  // Curries
+  {
+    name: "Butter Chicken",
+    price: 12.99,
+    category: "curries",
+    description: "Chicken in a creamy, mildly spiced tomato sauce",
+    image: "./res.jpg",
+  },
+  {
+    name: "Rogan Josh",
+    price: 14.99,
+    category: "curries",
+    description:
+      "Lamb simmered in a rich, flavorful gravy with Kashmiri chilies",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Chana Masala",
+    price: 9.99,
+    category: "curries",
+    description: "Chickpeas cooked in a spicy, tomato-based sauce",
+    image:
+      "https://images.unsplash.com/photo-1545521521-83bd8b648780?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Dal Makhani",
+    price: 10.99,
+    category: "curries",
+    description: "Rich lentil dish made with black lentils, butter, and cream",
+    image:
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Palak Paneer",
+    price: 11.99,
+    category: "curries",
+    description: "Indian cottage cheese in a creamy spinach sauce",
+    image:
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+  },
+  // Tandoori & Grilled
+  {
+    name: "Tandoori Chicken",
+    price: 13.99,
+    category: "tandoori",
+    description:
+      "Chicken marinated in yogurt and spices, roasted in a tandoor oven",
+    image:
+      "https://images.unsplash.com/photo-1588166524941-3bf0c3fa5dda?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Chicken Tikka",
+    price: 12.99,
+    category: "tandoori",
+    description: "Cubes of marinated chicken, grilled on skewers",
+    image:
+      "https://images.unsplash.com/photo-1588166524941-3bf0c3fa5dda?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Seekh Kebab",
+    price: 11.99,
+    category: "tandoori",
+    description: "Skewered and grilled minced meat with aromatic spices",
+    image:
+      "https://images.unsplash.com/photo-1555939594-58d7cb561241?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Hariyali Kebab",
+    price: 10.99,
+    category: "tandoori",
+    description: "Green herb marinated grilled meat kebab",
+    image:
+      "https://images.unsplash.com/photo-1555939594-58d7cb561241?w=400&h=300&fit=crop",
+  },
+  // Rice & Bread
+  {
+    name: "Biryani",
+    price: 13.99,
+    category: "rice",
+    description: "Fragrant rice layered with meat and aromatic spices",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a19fb6930e?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Garlic Naan",
+    price: 3.99,
+    category: "rice",
+    description: "Leavened flatbread baked in tandoor with garlic topping",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Butter Naan",
+    price: 3.49,
+    category: "rice",
+    description: "Traditional tandoor-baked naan with butter",
+    image:
+      "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Chapati",
+    price: 1.99,
+    category: "rice",
+    description: "Unleavened flatbread, a staple in Indian cuisine",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a19fb6930e?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Pulao",
+    price: 11.99,
+    category: "rice",
+    description: "Rice cooked in seasoned broth with vegetables and meat",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a19fb6930e?w=400&h=300&fit=crop",
+  },
+  // Vegetarian & Snacks
+  {
+    name: "Aloo Gobi",
+    price: 9.99,
+    category: "vegetarian",
+    description: "Dry curry made with potatoes and cauliflower",
+    image:
+      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Dosa",
+    price: 8.99,
+    category: "vegetarian",
+    description: "Crispy crepe made from fermented rice and lentil batter",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a19fb6930e?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Samosa",
+    price: 5.99,
+    category: "vegetarian",
+    description: "Fried pastry with spiced potatoes and peas",
+    image:
+      "https://images.unsplash.com/photo-1599599810694-b5ac4dd0c4b7?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Chaat Platter",
+    price: 9.99,
+    category: "vegetarian",
+    description:
+      "Savory snacks like Pani Puri and Bhel Puri with yogurt and chutneys",
+    image:
+      "https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=400&h=300&fit=crop",
+  },
+  // Desserts & Drinks
+  {
+    name: "Gulab Jamun",
+    price: 6.99,
+    category: "desserts",
+    description: "Deep-fried milk-solid balls soaked in rose or honey syrup",
+    image:
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Sweet Lassi",
+    price: 4.99,
+    category: "desserts",
+    description: "Yogurt-based sweet drink with traditional flavors",
+    image:
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Salty Lassi",
+    price: 4.99,
+    category: "desserts",
+    description: "Refreshing yogurt-based drink with salt and spices",
+    image:
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
+  },
+  {
+    name: "Mango Lassi",
+    price: 5.99,
+    category: "desserts",
+    description: "Yogurt-based drink flavored with fresh mango",
+    image:
+      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop",
+  },
+];
+
+let cart = [];
+
+const menuGrid = document.getElementById("menuGrid");
+const filterBtns = document.querySelectorAll(".filter-btn");
+const cartIcon = document.getElementById("cartIcon");
+const cartModal = document.getElementById("cartModal");
+const closeCart = document.getElementById("closeCart");
+const cartCount = document.getElementById("cartCount");
+const cartItemsDiv = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const totalPrice = document.getElementById("totalPrice");
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+function renderMenu(filter = "all") {
+  menuGrid.innerHTML = "";
+
+  const filtered =
+    filter === "all"
+      ? menuItems
+      : menuItems.filter((item) => item.category === filter);
+
+  filtered.forEach((item, index) => {
+    const itemEl = document.createElement("div");
+    itemEl.className = "menu-item";
+    itemEl.style.animation = ` fadeIn 0.5s ease-out ${index * 0.1}s both`;
+
+    itemEl.innerHTML = `
+                    <img src="${item.image}" alt="${
+      item.name
+    }" class="item-image">
+                    <div class="item-content">
+                        <span class="item-category">${item.category}</span>
+                        <div class="item-header">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">₹${item.price.toFixed(
+                              2
+                            )}</div>
+                        </div>
+                        <p class="item-description">${item.description}</p>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                `;
+
+    const addBtn = itemEl.querySelector(".add-btn");
+    addBtn.addEventListener("click", () => addToCart(item));
+
+    menuGrid.appendChild(itemEl);
+  });
+}
+
+function addToCart(item) {
+  const existingItem = cart.find((cartItem) => cartItem.name === item.name);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ ...item, quantity: 1 });
+  }
+
+  updateCartUI();
+}
+
+function removeFromCart(itemName) {
+  cart = cart.filter((item) => item.name !== itemName);
+  updateCartUI();
+}
+
+function updateQuantity(itemName, quantity) {
+  const item = cart.find((cartItem) => cartItem.name === itemName);
+  if (item) {
+    item.quantity = Math.max(1, quantity);
+    updateCartUI();
+  }
+}
+
+function updateCartUI() {
+  cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  if (cart.length === 0) {
+    cartItemsDiv.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+    cartTotal.style.display = "none";
+    return;
+  }
+
+  cartItemsDiv.innerHTML = cart
+    .map(
+      (item) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₹${item.price.toFixed(
+                          2
+                        )}</div>
+                    </div>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="updateQuantity('${
+                          item.name
+                        }', ${item.quantity - 1})">−</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity('${
+                          item.name
+                        }', ${item.quantity + 1})">+</button>
+                        <button class="remove-btn" onclick="removeFromCart('${
+                          item.name
+                        }')">Remove</button>
+                    </div>
+                </div>
+            `
+    )
+    .join("");
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  totalPrice.textContent = `₹${total.toFixed(2)}`;
+  cartTotal.style.display = "flex";
+}
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderMenu(btn.dataset.filter);
+  });
+});
+
+cartIcon.addEventListener("click", () => {
+  cartModal.classList.add("show");
+});
+
+closeCart.addEventListener("click", () => {
+  cartModal.classList.remove("show");
+});
+
+cartModal.addEventListener("click", (e) => {
+  if (e.target === cartModal) {
+    cartModal.classList.remove("show");
+  }
+});
+
+checkoutBtn.addEventListener("click", () => {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  alert`(Order placed successfully! Total: ₹${total.toFixed(2)})`;
+  cart = [];
+  updateCartUI();
+  cartModal.classList.remove("show");
+});
+
+// Make functions global for onclick handlers
+window.updateQuantity = updateQuantity;
+window.removeFromCart = removeFromCart;
+
+renderMenu();
+</script>
+  </body>
+</html>

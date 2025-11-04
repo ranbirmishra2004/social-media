@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-bg {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .profile-pic {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .profile-pic:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .profile-info {
+            text-align: center;
+            padding: 60px 30px 30px;
+        }
+
+        .profile-info h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .social-section {
+            padding: 0 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn i {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-btn img {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 8px;
+            filter: brightness(0) invert(1);
+        }
+
+        .snapchat img {
+            filter: brightness(0) invert(0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .facebook {
+            background: linear-gradient(135deg, #1877f2 0%, #0a66c2 100%);
+        }
+
+        .twitter {
+            background: linear-gradient(135deg, #1da1f2 0%, #1a8cd8 100%);
+        }
+
+        .instagram {
+            background: linear-gradient(135deg, #e4405f 0%, #fd1d1d 50%, #833ab4 100%);
+        }
+
+        .youtube {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+        }
+
+        .linkedin {
+            background: linear-gradient(135deg, #0a66c2 0%, #0a5cdb 100%);
+        }
+
+        .github {
+            background: linear-gradient(135deg, #333 0%, #0d1117 100%);
+        }
+
+        .telegram {
+            background: linear-gradient(135deg, #0088cc 0%, #0077bb 100%);
+        }
+
+        .snapchat {
+            background: linear-gradient(135deg, #fffc00 0%, #eedc42 100%);
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .action-btn.primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease-out;
+            z-index: 2000;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                border-radius: 15px;
+            }
+
+            .profile-info h1 {
+                font-size: 24px;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-number {
+                font-size: 20px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Background -->
+        <div class="header-bg">
+            <div class="profile-pic">👤</div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="profile-info">
+            <h1 id="profileName">Ranbir Mishra</h1>
+            <p>@Ranbir2004 • Web Developer</p>
+            <div class="bio">
+                Passionate about creating amazing digital experiences. 💻 | Tech Enthusiast | Coffee Lover ☕
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">2.5K</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1.2K</div>
+                    <div class="stat-label">Following</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">487</div>
+                    <div class="stat-label">Posts</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="openEditModal()">Edit Profile</button>
+                <button class="action-btn" onclick="shareProfile()">Share Profile</button>
+            </div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="social-section">
+            <h3 class="section-title">Connect With Me</h3>
+            <div class="social-grid">
+                <!-- Facebook -->
+                <a href="https://facebook.com" target="_blank" class="social-btn facebook" title="Follow on Facebook">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span>Facebook</span>
+                </a>
+
+                <!-- Twitter -->
+                <a href="https://twitter.com" target="_blank" class="social-btn twitter" title="Follow on Twitter">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.953 4.57a10 10 0 002.856-3.915 10.019 10.019 0 01-2.8.856 4.926 4.926 0 002.176-2.556c-.951.555-2.005.959-3.127 1.184a4.822 4.822 0 00-8.239 4.4 13.7 13.7 0 01-9.956-5.032 4.822 4.822 0 001.494 6.437 4.823 4.823 0 01-2.186-.603v.06a4.822 4.822 0 003.864 4.724 4.823 4.823 0 01-2.18.084 4.824 4.824 0 004.504 3.35 9.675 9.675 0 01-5.981 2.06 13.67 13.67 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    </svg>
+                    <span>Twitter</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" class="social-btn instagram" title="Follow on Instagram">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2.17" y="2.17" width="19.66" height="19.66" rx="4.87" ry="4.87"/>
+                        <path d="M12 8.88c-1.71 0-3.12 1.41-3.12 3.12 0 1.71 1.41 3.12 3.12 3.12 1.71 0 3.12-1.41 3.12-3.12 0-1.71-1.41-3.12-3.12-3.12z" fill="#667eea"/>
+                        <circle cx="17.23" cy="6.77" r="0.73" fill="#667eea"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+
+                <!-- YouTube -->
+                <a href="https://youtube.com" target="_blank" class="social-btn youtube" title="Subscribe on YouTube">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    <span>YouTube</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" class="social-btn linkedin" title="Connect on LinkedIn">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="4.983" cy="5.009" r="2.188"/>
+                        <path d="M9.237 20.864V9.955H6.262v10.909z"/>
+                        <path d="M20.451 20.864V15.359c0-1.917-.64-3.219-2.511-3.219-1.37 0-2.18.924-2.54 1.82h-.07V9.955h-2.966v10.909h3.085v-5.405c0-1.424.27-2.799 2.033-2.799 1.74 0 1.77 1.628 1.77 2.89v5.314z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" class="social-btn github" title="Follow on GitHub">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me" target="_blank" class="social-btn telegram" title="Message on Telegram">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a11.955 11.955 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a1.79 1.79 0 0 1 .3.282c.08.096.171.19.265.283l.323.323a.5.5 0 0 1 .146.35c-.004.105-.007.208-.016.313a5.7 5.7 0 0 1-.562 2.053 3.795 3.795 0 0 1-.213.423 1.38 1.38 0 0 1-.204.289l-.217.206a2.04 2.04 0 0 1-.564.41l-.564-.068c-.263-.04-.556-.106-.868-.2a5.22 5.22 0 0 0-.74-.132 2.981 2.981 0 0 0-.706.105 2.1 2.1 0 0 0-.609.263 1.56 1.56 0 0 0-.6.636 1.44 1.44 0 0 0-.219.862c0 .301.088.605.255.906.167.3.389.587.663.848.274.261.604.468.99.62.385.152.809.23 1.265.23.57 0 1.072-.114 1.507-.347l.313-.174v1.28c-.32.21-.671.358-1.051.45-.381.093-.775.137-1.183.137-.774 0-1.51-.127-2.207-.38a5.22 5.22 0 0 1-1.8-.993 4.67 4.67 0 0 1-1.237-1.58 4.32 4.32 0 0 1-.381-2.05 4.2 4.2 0 0 1 .38-2.045 4.7 4.7 0 0 1 1.237-1.584 5.22 5.22 0 0 1 1.8-.99 6.1 6.1 0 0 1 2.207-.38c.3 0 .598.023.894.067.296.045.589.108.878.188.289.08.574.174.856.281l-.27 1.21c-.41-.115-.868-.174-1.376-.174-.534 0-1.05.087-1.546.26a3.16 3.16 0 0 0-1.273.73 3.45 3.45 0 0 0-.874 1.12 3.15 3.15 0 0 0-.275 1.477c0 .534.09 1.035.275 1.502.184.467.46.878.824 1.234.364.356.796.628 1.298.82.502.19 1.064.287 1.685.287.403 0 .77-.05 1.1-.149.33-.1.618-.227.863-.378l.196-.12v1.203z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+
+                <!-- Snapchat -->
+                <a href="https://snapchat.com" target="_blank" class="social-btn snapchat" title="Add on Snapchat">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.065.578c1.473 0 2.937.035 4.397.105 2.267.107 3.715 1.555 3.879 3.827.108 1.472.14 2.936.14 4.397 0 .789.034 1.578.105 2.366.157 1.735-.245 3.117-1.386 4.015.35 1.193.454 2.452.332 3.762-.193 2.207-1.472 3.828-3.469 4.509-.89.302-1.821.454-2.767.558a5.97 5.97 0 0 0-.628 3.002c-.071.664-.42 1.193-1.084 1.333-.298.07-.595.105-.928.105-.28 0-.559-.035-.838-.105-.629-.14-.98-.635-1.051-1.298a5.88 5.88 0 0 0-.629-3.002c-.945-.104-1.877-.256-2.767-.558-1.997-.681-3.276-2.302-3.469-4.509-.122-1.31-.018-2.569.332-3.762-1.141-.898-1.543-2.28-1.386-4.015.071-.788.105-1.577.105-2.366 0-1.461.032-2.925.14-4.397C2.248 2.25 3.696.74 5.963.683 7.424.612 8.888.578 10.36.578h1.705zm-.035 3.469c-.386 0-.715.329-.715.715 0 .386.329.715.715.715.386 0 .715-.329.715-.715 0-.386-.329-.715-.715-.715zm5.52 2.452c-.734 0-1.333.629-1.333 1.363 0 .734.599 1.333 1.333 1.333.764 0 1.363-.599 1.363-1.333 0-.734-.599-1.363-1.363-1.363zm-11.04 0c-.764 0-1.363.629-1.363 1.363 0 .734.599 1.333 1.363 1.333.734 0 1.333-.599 1.333-1.333 0-.734-.599-1.363-1.333-1.363z"/>
+                    </svg>
+                    <span>Snapchat</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Edit Profile</span>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="editName" value="Alex Johnson">
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="editUsername" value="@alexjohnson">
+            </div>
+            <div class="form-group">
+                <label>Bio</label>
+                <input type="text" id="editBio" value="Passionate about creating amazing digital experiences. 💻">
+            </div>
+            <div class="form-group">
+                <label>Facebook URL</label>
+                <input type="url" id="editFacebook" value="https://facebook.com">
+            </div>
+            <div class="form-group">
+                <label>Twitter URL</label>
+                <input type="url" id="editTwitter" value="https://twitter.com">
+            </div>
+            <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="url" id="editInstagram" value="https://instagram.com">
+            </div>
+            <button class="action-btn primary" style="width: 100%; margin-top: 20px;" onclick="saveProfile()">Save Changes</button>
+        </div>
+    </div>
+
+    <script>
+        // Open Edit Modal
+        function openEditModal() {
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Close Edit Modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('show');
+        }
+
+        // Save Profile
+        function saveProfile() {
+            const name = document.getElementById('editName').value;
+            const bio = document.getElementById('editBio').value;
+
+            document.getElementById('profileName').textContent = name;
+            document.querySelector('.bio').textContent = bio;
+
+            // Update social links if they exist
+            const facebook = document.getElementById('editFacebook').value;
+            const twitter = document.getElementById('editTwitter').value;
+            const instagram = document.getElementById('editInstagram').value;
+
+            document.querySelector('.facebook').href = facebook;
+            document.querySelector('.twitter').href = twitter;
+            document.querySelector('.instagram').href = instagram;
+
+            closeEditModal();
+            showNotification('Profile updated successfully! ✓');
+        }
+
+        // Share Profile
+        function shareProfile() {
+            const profileText = `Check out my profile! 👤\n\nName: Alex Johnson\nBio: Passionate about creating amazing digital experiences. 💻\n\nFollow me on social media!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Social Media Profile',
+                    text: profileText,
+                });
+            } else {
+                navigator.clipboard.writeText(profileText);
+                showNotification('Profile copied to clipboard! 📋');
+            }
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEditModal();
+            }
+        });
+
+        // Social button click feedback
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const name = this.querySelector('span').textContent;
+                showNotification(Opening `${name}... 🔗`);
+            });
+        });
+
+        // Keyboard shortcut for edit (Ctrl+E)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'e') {
+                e.preventDefault();
+                openEditModal();
+            }
+        });
+    </script>
+</body>
+</html>

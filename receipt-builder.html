@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-section, .preview-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .type-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .type-btn {
+            padding: 12px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .type-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .type-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .items-section {
+            margin: 20px 0;
+        }
+
+        .item-entry {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.5fr;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #ff5252;
+        }
+
+        .add-btn, .download-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .add-btn:hover, .download-btn:hover {
+            background: #764ba2;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Receipt Preview Styles */
+        #receiptPreview {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .receipt-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .receipt-info {
+            font-size: 12px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .receipt-section {
+            margin: 15px 0;
+        }
+
+        .receipt-section-title {
+            font-weight: bold;
+            border-bottom: 1px dashed #999;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            border-top: 2px solid #333;
+            padding-top: 15px;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-top: 1px solid #333;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .form-section {
+                display: none;
+            }
+            .form-section, .preview-section {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reset-btn {
+            background: #999;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <h1>📄 Receipt Builder</h1>
+
+            <div class="type-selector">
+                <button class="type-btn active" onclick="setReceiptType('electricity')">⚡ Electricity</button>
+                <button class="type-btn" onclick="setReceiptType('food')">🍔 Food</button>
+                <button class="type-btn" onclick="setReceiptType('shopping')">🛍 Shopping</button>
+                <button class="type-btn" onclick="setReceiptType('bank')">🏦 Bank</button>
+                <button class="type-btn" onclick="setReceiptType('vehicle')">🚗 Vehicle</button>
+                <button class="type-btn" onclick="setReceiptType('general')">📋 General</button>
+            </div>
+
+            <form id="receiptForm">
+                <h2>Business Information</h2>
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="businessName" placeholder="Enter business name" value="ABC Corporation">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="text" id="contactNo" placeholder="+1 234-567-8900" value="+1 800-123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="info@business.com" value="info@abccorp.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="Business address" value="123 Main Street, City, State">
+                </div>
+
+                <h2>Receipt Details</h2>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Receipt Number</label>
+                        <input type="text" id="receiptNo" placeholder="REC-001" value="REC-2025-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="receiptDate">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" placeholder="Customer name" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Customer ID / Account No</label>
+                        <input type="text" id="customerId" placeholder="ID or Account number" value="ACC-123456">
+                    </div>
+                </div>
+
+                <h2 id="itemsHeading">Items/Services</h2>
+                <div class="items-section" id="itemsContainer"></div>
+
+                <button type="button" class="add-btn" onclick="addItem()">+ Add Item</button>
+
+                <h2>Payment Information</h2>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Subtotal</label>
+                        <input type="number" id="subtotal" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Tax (%)</label>
+                        <input type="number" id="taxPercent" placeholder="10" step="0.01" value="10">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Discount</label>
+                        <input type="number" id="discount" placeholder="0.00" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="paymentMethod">
+                            <option>Cash</option>
+                            <option>Card</option>
+                            <option>Check</option>
+                            <option>Bank Transfer</option>
+                            <option>Digital Wallet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes / Terms</label>
+                    <textarea id="notes" placeholder="Add any notes or terms here">Thank you for your business!</textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="download-btn" onclick="downloadReceipt()">📥 Download PDF</button>
+                    <button type="button" class="download-btn" onclick="printReceipt()">🖨 Print</button>
+                </div>
+                <button type="button" class="reset-btn" onclick="resetForm()">↻ Reset All</button>
+            </form>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <h1>📋 Preview</h1>
+            <div id="receiptPreview"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentType = 'electricity';
+        let items = [];
+
+        // Set today's date
+        document.getElementById('receiptDate').valueAsDate = new Date();
+
+        // Receipt type configurations
+        const typeConfig = {
+            electricity: {
+                title: 'ELECTRICITY BILL',
+                fields: ['Meter Number', 'Previous Reading', 'Current Reading', 'Unit Rate (₹/kWh)']
+            },
+            food: {
+                title: 'FOOD RECEIPT',
+                fields: ['Item Name', 'Quantity', 'Unit Price']
+            },
+            shopping: {
+                title: 'SHOPPING RECEIPT',
+                fields: ['Product Name', 'Quantity', 'Unit Price']
+            },
+            bank: {
+                title: 'BANK STATEMENT / RECEIPT',
+                fields: ['Transaction ID', 'Amount', 'Purpose']
+            },
+            vehicle: {
+                title: 'VEHICLE SERVICE RECEIPT',
+                fields: ['Service Type', 'Quantity/Hours', 'Rate']
+            },
+            general: {
+                title: 'GENERAL RECEIPT',
+                fields: ['Description', 'Quantity', 'Unit Price']
+            }
+        };
+
+        function setReceiptType(type) {
+            currentType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updatePreview();
+        }
+
+        function addItem() {
+            const id = Date.now();
+            items.push({
+                id,
+                description: '',
+                quantity: 1,
+                price: 0
+            });
+            renderItems();
+            updatePreview();
+        }
+
+        function removeItem(id) {
+            items = items.filter(item => item.id !== id);
+            renderItems();
+            updatePreview();
+        }
+
+        function updateItem(id, field, value) {
+            const item = items.find(i => i.id === id);
+            if (item) {
+                item[field] = field === 'quantity' ? parseFloat(value) : value;
+                updateSubtotal();
+                updatePreview();
+            }
+        }
+
+        function renderItems() {
+            const container = document.getElementById('itemsContainer');
+            container.innerHTML = items.map(item => `
+                <div class="item-entry">
+                    <div class="item-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Description/Item" value="${item.description}" 
+                                onchange="updateItem(${item.id}, 'description', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" placeholder="Qty" value="${item.quantity}" step="0.01"
+                                onchange="updateItem(${item.id}, 'quantity', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" placeholder="Price" value="${item.price}" step="0.01"
+                                onchange="updateItem(${item.id}, 'price', this.value)">
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeItem(${item.id})">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateSubtotal() {
+            const subtotal = items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            document.getElementById('subtotal').value = subtotal.toFixed(2);
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const subtotal = parseFloat(document.getElementById('subtotal').value) || 0;
+            const taxPercent = parseFloat(document.getElementById('taxPercent').value) || 0;
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            
+            const tax = (subtotal * taxPercent) / 100;
+            const total = subtotal + tax - discount;
+
+            const config = typeConfig[currentType];
+            const receiptHTML = `
+                <div class="receipt-header">
+                    <div class="receipt-title">${config.title}</div>
+                    <div class="receipt-info">${document.getElementById('businessName').value}</div>
+                    <div class="receipt-info">${document.getElementById('address').value}</div>
+                    <div class="receipt-info">📞 ${document.getElementById('contactNo').value} | ✉ ${document.getElementById('email').value}</div>
+                </div>
+
+                <div class="receipt-section">
+                    <div class="receipt-row">
+                        <span>Receipt #:</span>
+                        <strong>${document.getElementById('receiptNo').value}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Date:</span>
+                        <strong>${new Date(document.getElementById('receiptDate').value).toLocaleDateString()}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Customer:</span>
+                        <strong>${document.getElementById('customerName').value}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Account #:</span>
+                        <strong>${document.getElementById('customerId').value}</strong>
+                    </div>
+                </div>
+
+                ${items.length > 0 ? `
+                    <div class="receipt-section">
+                        <div class="receipt-section-title">ITEMIZED CHARGES</div>
+                        ${items.map(item => `
+                            <div class="receipt-item">
+                                <span>${item.description} (${item.quantity})</span>
+                                <span>${(item.quantity * item.price).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <div class="receipt-section">
+                    <div class="receipt-row">
+                        <span>Subtotal:</span>
+                        <strong>₹${subtotal.toFixed(2)}</strong>
+                    </div>
+                    ${taxPercent > 0 ? `
+                        <div class="receipt-row">
+                            <span>Tax (${taxPercent}%):</span>
+                            <strong>₹${tax.toFixed(2)}</strong>
+                        </div>
+                    ` : ''}
+                    ${discount > 0 ? `
+                        <div class="receipt-row">
+                            <span>Discount:</span>
+                            <strong>-₹${discount.toFixed(2)}</strong>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="total-line">
+                    <span>TOTAL AMOUNT DUE:</span>
+                    <span>₹${total.toFixed(2)}</span>
+                </div>
+
+                <div class="receipt-section">
+                    <div class="receipt-row">
+                        <span>Payment Method:</span>
+                        <strong>${document.getElementById('paymentMethod').value}</strong>
+                    </div>
+                </div>
+
+                <div class="receipt-footer">
+                    <p style="margin: 10px 0; color: #666;">${document.getElementById('notes').value}</p>
+                    <p style="margin: 10px 0; color: #999;">━━━━━━━━━━━━━━━━━━━━━━━━</p>
+                    <p>Thank you for your business!</p>
+                </div>
+            `;
+            
+            document.getElementById('receiptPreview').innerHTML = receiptHTML;
+        }
+
+        function downloadReceipt() {
+            const element = document.getElementById('receiptPreview');
+            const opt = {
+                margin: 10,
+                filename:` receipt-${document.getElementById('receiptNo').value}.pdf,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }`
+            };
+            
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            script.onload = () => {
+                html2pdf().set(opt).from(element).save();
+            };
+            document.head.appendChild(script);
+        }
+
+        function printReceipt() {
+            window.print();
+        }
+
+        function resetForm() {
+            document.getElementById('receiptForm').reset();
+            items = [];
+            renderItems();
+            document.getElementById('receiptDate').valueAsDate = new Date();
+            updatePreview();
+        }
+
+        // Event listeners for live preview
+        ['businessName', 'address', 'contactNo', 'email', 'receiptNo', 'receiptDate', 'customerName', 'customerId', 'subtotal', 'taxPercent', 'discount', 'paymentMethod', 'notes'].forEach(id => {
+            document.getElementById(id).addEventListener('change', updatePreview);
+            document.getElementById(id).addEventListener('keyup', updatePreview);
+        });
+
+        // Initialize
+        addItem();
+    </script>
+</body>
+</html>

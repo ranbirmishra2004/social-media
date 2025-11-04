@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Menu Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '✦';
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.5;
+        }
+
+        .header::after {
+            content: '✦';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.5;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 16px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .menu-content {
+            padding: 40px;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 28px;
+            color: #8B0000;
+            border-bottom: 3px solid #DC143C;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .item-details {
+            padding: 15px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .item-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .item-price {
+            font-size: 20px;
+            color: #DC143C;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #f8f8f8;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 2px solid #DC143C;
+        }
+
+        @media (max-width: 768px) {
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div class="header">
+            <h1>ROYAL PALACE RESTAURANT</h1>
+            <p>Authentic Indian Cuisine</p>
+        </div>
+
+        <div class="menu-content">
+            <!-- Biryani Section -->
+            <div class="category">
+                <h2 class="category-title">Biryani Special</h2>
+                <div class="items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop" alt="Chicken Biryani" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Chicken Biryani</div>
+                            <div class="item-description">Aromatic basmati rice cooked with tender chicken pieces and traditional spices</div>
+                            <div class="item-price">₹ 180/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400&h=300&fit=crop" alt="Mutton Biryani" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Mutton Biryani</div>
+                            <div class="item-description">Rich and flavorful biryani with succulent mutton pieces cooked to perfection</div>
+                            <div class="item-price">₹ 280/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1645177628172-a94c30a5e002?w=400&h=300&fit=crop" alt="Prawns Biryani" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Prawn Biryani</div>
+                            <div class="item-description">Delicate prawns layered with fragrant rice and coastal spices</div>
+                            <div class="item-price">₹ 220/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1642821373181-696a54913e93?w=400&h=300&fit=crop" alt="Vegetable Biryani" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Vegetable Biryani</div>
+                            <div class="item-description">Garden fresh vegetables cooked with aromatic basmati rice and spices</div>
+                            <div class="item-price">₹ 140/-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tandoori Section -->
+            <div class="category">
+                <h2 class="category-title">Tandoori Specialties</h2>
+                <div class="items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&h=300&fit=crop" alt="Chicken Tikka" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Chicken Tikka</div>
+                            <div class="item-description">Boneless chicken marinated in yogurt and spices, grilled in tandoor</div>
+                            <div class="item-price">₹ 240/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&h=300&fit=crop" alt="Chicken Seekh Kabab" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Chicken Seekh Kabab</div>
+                            <div class="item-description">Minced chicken skewers with herbs and spices, char-grilled</div>
+                            <div class="item-price">₹ 280/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&h=300&fit=crop" alt="Paneer Tikka" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Paneer Tikka</div>
+                            <div class="item-description">Cottage cheese cubes marinated with spices and grilled to perfection</div>
+                            <div class="item-price">₹ 200/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?w=400&h=300&fit=crop" alt="Tandoori Chicken" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Tandoori Chicken (Full)</div>
+                            <div class="item-description">Classic tandoori chicken marinated overnight in special spices</div>
+                            <div class="item-price">₹ 480/-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curries Section -->
+            <div class="category">
+                <h2 class="category-title">Indian Gravies</h2>
+                <div class="items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&h=300&fit=crop" alt="Butter Chicken" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Butter Chicken</div>
+                            <div class="item-description">Creamy tomato-based curry with tender chicken pieces</div>
+                            <div class="item-price">₹ 220/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop" alt="Kadai Paneer" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Kadai Paneer</div>
+                            <div class="item-description">Cottage cheese cooked with bell peppers in spicy tomato gravy</div>
+                            <div class="item-price">₹ 180/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop" alt="Dal Makhani" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Dal Makhani</div>
+                            <div class="item-description">Black lentils slow-cooked in butter and cream with aromatic spices</div>
+                            <div class="item-price">₹ 140/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop" alt="Palak Paneer" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Palak Paneer</div>
+                            <div class="item-description">Fresh cottage cheese cubes in creamy spinach gravy</div>
+                            <div class="item-price">₹ 160/-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breads Section -->
+            <div class="category">
+                <h2 class="category-title">Indian Breads</h2>
+                <div class="items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=300&fit=crop" alt="Butter Naan" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Butter Naan</div>
+                            <div class="item-description">Soft leavened bread brushed with melted butter</div>
+                            <div class="item-price">₹ 50/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1619888373778-d0ee6e463005?w=400&h=300&fit=crop" alt="Garlic Naan" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Garlic Naan</div>
+                            <div class="item-description">Naan topped with fresh garlic and coriander</div>
+                            <div class="item-price">₹ 60/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop" alt="Roti" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Tandoori Roti</div>
+                            <div class="item-description">Traditional whole wheat flatbread from tandoor</div>
+                            <div class="item-price">₹ 40/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1635678151334-da7ac5c08941?w=400&h=300&fit=crop" alt="Laccha Paratha" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Laccha Paratha</div>
+                            <div class="item-description">Multi-layered whole wheat flatbread with butter</div>
+                            <div class="item-price">₹ 60/-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beverages Section -->
+            <div class="category">
+                <h2 class="category-title">Beverages & Desserts</h2>
+                <div class="items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=400&h=300&fit=crop" alt="Mango Lassi" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Mango Lassi</div>
+                            <div class="item-description">Refreshing yogurt-based drink with sweet mango pulp</div>
+                            <div class="item-price">₹ 80/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1587080266227-677cc2a4e76e?w=400&h=300&fit=crop" alt="Gulab Jamun" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Gulab Jamun</div>
+                            <div class="item-description">Soft milk dumplings soaked in cardamom-flavored sugar syrup</div>
+                            <div class="item-price">₹ 70/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1671030998301-5c5a43e6b1d4?w=400&h=300&fit=crop" alt="Masala Chai" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Masala Chai</div>
+                            <div class="item-description">Traditional Indian spiced tea with aromatic herbs</div>
+                            <div class="item-price">₹ 40/-</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop" alt="Kulfi" class="item-image">
+                        <div class="item-details">
+                            <div class="item-name">Kulfi (Malai)</div>
+                            <div class="item-description">Traditional Indian ice cream with cardamom and pistachios</div>
+                            <div class="item-price">₹ 90/-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>All prices are inclusive of taxes</strong></p>
+            <p>We accept Cash, Cards & UPI Payments | Home Delivery Available</p>
+            <p style="margin-top: 10px; font-style: italic;">Contact: +91-XXXXXXXXXX | Open: 11:00 AM - 11:00 PM</p>
+        </div>
+    </div>
+</body>
+</html>

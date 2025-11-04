@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey & Polling System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 22px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .option-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .option-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+
+        .btn-danger:hover {
+            background: #ee5a5a;
+        }
+
+        .btn-success {
+            background: #51cf66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #40c057;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .option-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .survey-item {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .survey-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .survey-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .poll-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .poll-option:hover {
+            background: #e8e8ff;
+        }
+
+        .poll-option input[type="radio"],
+        .poll-option input[type="checkbox"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .poll-option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: normal;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 25px;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+            transition: width 0.3s;
+        }
+
+        .share-section {
+            background: #f0f3f7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .share-button {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .share-email {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .share-email:hover {
+            background: #45a049;
+        }
+
+        .share-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .share-whatsapp:hover {
+            background: #20ba5a;
+        }
+
+        .share-facebook {
+            background: #4267B2;
+            color: white;
+        }
+
+        .share-facebook:hover {
+            background: #365899;
+        }
+
+        .share-twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+
+        .share-twitter:hover {
+            background: #1a91da;
+        }
+
+        .share-link {
+            display: flex;
+            gap: 10px;
+        }
+
+        .share-link input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .copy-btn {
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .results-summary {
+            background: #e8f0ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .results-summary p {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .no-surveys {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .no-surveys p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .panel {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .share-buttons {
+                flex-direction: column;
+            }
+
+            .share-button {
+                min-width: 100%;
+            }
+
+            .option-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Left Panel: Survey Creator -->
+        <div class="panel">
+            <h1>📋 Survey Creator</h1>
+            <div id="creatorMessage" class="message"></div>
+
+            <div class="form-group">
+                <label for="surveyTitle">Survey Title *</label>
+                <input type="text" id="surveyTitle" placeholder="e.g., Customer Feedback Survey">
+            </div>
+
+            <div class="form-group">
+                <label for="surveyDescription">Description</label>
+                <textarea id="surveyDescription" placeholder="Add a brief description for your survey..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="questionType">Question Type *</label>
+                <select id="questionType">
+                    <option value="">-- Select Type --</option>
+                    <option value="text">Text Input</option>
+                    <option value="multiple">Multiple Choice</option>
+                    <option value="rating">Rating (1-5)</option>
+                    <option value="checkbox">Multiple Select</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="questionText">Question *</label>
+                <textarea id="questionText" placeholder="What is your question?"></textarea>
+            </div>
+
+            <div id="optionsContainer" style="display: none;">
+                <label>Options *</label>
+                <div id="optionsList"></div>
+                <button class="btn btn-secondary btn-small" onclick="addOption()">+ Add Option</button>
+            </div>
+
+            <div class="option-buttons">
+                <button class="btn btn-secondary" onclick="resetForm()">Clear</button>
+                <button class="btn btn-primary" onclick="createSurvey()">Create Survey</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Survey Viewer & Results -->
+        <div class="panel">
+            <h1>🎯 Active Surveys</h1>
+            <div id="viewerMessage" class="message"></div>
+
+            <div id="surveysContainer">
+                <div class="no-surveys">
+                    <p>📭 No surveys created yet</p>
+                    <p style="font-size: 12px;">Create your first survey on the left panel!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let surveys = [];
+        let surveyResponses = {};
+
+        // Initialize
+        document.getElementById('questionType').addEventListener('change', function() {
+            const container = document.getElementById('optionsContainer');
+            if (this.value === 'multiple' || this.value === 'checkbox') {
+                container.style.display = 'block';
+                document.getElementById('optionsList').innerHTML = '';
+                addOption();
+                addOption();
+            } else {
+                container.style.display = 'none';
+            }
+        });
+
+        function addOption() {
+            const optionsList = document.getElementById('optionsList');
+            const optionCount = optionsList.children.length;
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'option-input';
+            optionDiv.innerHTML = `
+                <input type="text" placeholder="Option ${optionCount + 1}" class="option-text">
+                <button class="btn btn-danger" onclick="this.parentElement.remove()">Remove</button>
+            `;
+            optionsList.appendChild(optionDiv);
+        }
+
+        function createSurvey() {
+            const title = document.getElementById('surveyTitle').value.trim();
+            const description = document.getElementById('surveyDescription').value.trim();
+            const questionType = document.getElementById('questionType').value;
+            const questionText = document.getElementById('questionText').value.trim();
+
+            if (!title || !questionType || !questionText) {
+                showMessage('creatorMessage', 'Please fill in all required fields', 'error');
+                return;
+            }
+
+            let options = [];
+            if (questionType === 'multiple' || questionType === 'checkbox') {
+                const optionInputs = document.querySelectorAll('.option-text');
+                options = Array.from(optionInputs)
+                    .map(input => input.value.trim())
+                    .filter(val => val !== '');
+
+                if (options.length < 2) {
+                    showMessage('creatorMessage', 'Please add at least 2 options', 'error');
+                    return;
+                }
+            }
+
+            const survey = {
+                id: Date.now(),
+                title,
+                description,
+                questionType,
+                questionText,
+                options,
+                createdAt: new Date().toLocaleString(),
+                responses: []
+            };
+
+            surveys.push(survey);
+            surveyResponses[survey.id] = [];
+
+            showMessage('creatorMessage', '✓ Survey created successfully!', 'success');
+            resetForm();
+            displaySurveys();
+        }
+
+        function resetForm() {
+            document.getElementById('surveyTitle').value = '';
+            document.getElementById('surveyDescription').value = '';
+            document.getElementById('questionType').value = '';
+            document.getElementById('questionText').value = '';
+            document.getElementById('optionsContainer').style.display = 'none';
+            document.getElementById('optionsList').innerHTML = '';
+        }
+
+        function displaySurveys() {
+            const container = document.getElementById('surveysContainer');
+
+            if (surveys.length === 0) {
+                container.innerHTML = `
+                    <div class="no-surveys">
+                        <p>📭 No surveys created yet</p>
+                        <p style="font-size: 12px;">Create your first survey on the left panel!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = surveys.map(survey => `
+                <div class="survey-item">
+                    <div class="survey-title">${survey.title}</div>
+                    ${survey.description ? <div class="survey-description">${survey.description}</div> : ''}
+                    
+                    <div class="question">
+                        <div class="question-text">${survey.questionText}</div>
+                        ${getSurveyInput(survey)}
+                        ${getResults(survey)}
+                    </div>
+
+                    <div class="share-section">
+                        <label style="margin-bottom: 10px;">📤 Share Survey</label>
+                        <div class="share-buttons">
+                            <button class="share-button share-email" onclick="shareSurvey(${survey.id}, 'email')">📧 Email</button>
+                            <button class="share-button share-whatsapp" onclick="shareSurvey(${survey.id}, 'whatsapp')">💬 WhatsApp</button>
+                            <button class="share-button share-facebook" onclick="shareSurvey(${survey.id}, 'facebook')">📘 Facebook</button>
+                            <button class="share-button share-twitter" onclick="shareSurvey(${survey.id}, 'twitter')">𝕏 Twitter</button>
+                        </div>
+                        <div class="share-link">
+                            <input type="text" id="link-${survey.id}" value="Survey ID: ${survey.id}" readonly>
+                            <button class="copy-btn" onclick="copySurveyLink(${survey.id})">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-small" onclick="deleteSurvey(${survey.id})">🗑 Delete Survey</button>
+                </div>
+            `).join('');
+        }
+
+        function getSurveyInput(survey) {
+            switch (survey.questionType) {
+                case 'text':
+                    return `<div class="poll-option">
+                        <input type="text" id="response-${survey.id}" placeholder="Enter your response...">
+                        <button class="btn btn-success btn-small" onclick="submitResponse(${survey.id}, 'text')">Submit</button>
+                    </div>`;
+
+                case 'rating':
+                    return `<div style="display: flex; gap: 10px; margin: 10px 0;">
+                        ${[1, 2, 3, 4, 5].map(i => `
+                            <label class="poll-option" style="flex: 1; margin: 0; justify-content: center;">
+                                <input type="radio" name="rating-${survey.id}" value="${i}">
+                                ${'⭐'.repeat(i)}
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success btn-small" onclick="submitResponse(${survey.id}, 'rating')">Submit Rating</button>`;
+
+                case 'multiple':
+                    return `<div>
+                        ${survey.options.map((opt, idx) => `
+                            <label class="poll-option">
+                                <input type="radio" name="choice-${survey.id}" value="${opt}">
+                                <label>${opt}</label>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success btn-small" onclick="submitResponse(${survey.id}, 'multiple')">Submit Choice</button>`;
+
+                case 'checkbox':
+                    return `<div>
+                        ${survey.options.map(opt => `
+                            <label class="poll-option">
+                                <input type="checkbox" class="checkbox-${survey.id}" value="${opt}">
+                                <label>${opt}</label>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success btn-small" onclick="submitResponse(${survey.id}, 'checkbox')">Submit Selections</button>`;
+            }
+        }
+
+        function getResults(survey) {
+            const responses = surveyResponses[survey.id] || [];
+            if (responses.length === 0) return '<p style="color: #999; font-size: 13px;">No responses yet</p>';
+
+            if (survey.questionType === 'text') {
+                return `<div class="results-summary">
+                    <p>Responses (${responses.length})</p>
+                    ${responses.slice(0, 3).map(r => <p style="margin: 5px 0; font-size: 13px;">• ${r}</p>).join('')}
+                    ${responses.length > 3 ? <p style="font-size: 12px; color: #667eea;">+${responses.length - 3} more...</p> : ''}
+                </div>`;
+            }
+
+            if (survey.questionType === 'rating') {
+                const avg = (responses.reduce((a, b) => a + b, 0) / responses.length).toFixed(1);
+                return `<div class="results-summary">
+                    <p>Average Rating: ${avg}/5 ⭐</p>
+                    <div class="stat">Responses: ${responses.length}</div>
+                </div>`;
+            }
+
+            if (survey.questionType === 'multiple' || survey.questionType === 'checkbox') {
+                const counts = {};
+                responses.forEach(r => {
+                    if (Array.isArray(r)) {
+                        r.forEach(opt => counts[opt] = (counts[opt] || 0) + 1);
+                    } else {
+                        counts[r] = (counts[r] || 0) + 1;
+                    }
+                });
+
+                return `<div style="margin-top: 15px;">
+                    ${Object.entries(counts).map(([opt, count]) => {
+                        const percentage = ((count / responses.length) * 100).toFixed(1);
+                        return `
+                            <div style="margin-bottom: 10px;">
+                                <div style="font-size: 13px; color: #666; margin-bottom: 5px;">${opt} (${count})</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${percentage}%">${percentage}%</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>`;
+            }
+        }
+
+        function submitResponse(surveyId, type) {
+            const survey = surveys.find(s => s.id === surveyId);
+            let response;
+
+            if (type === 'text') {
+                response = document.getElementById`(response-${surveyId}).value.trim()`;
+                if (!response) {
+                    showMessage('viewerMessage', 'Please enter a response', 'error');
+                    return;
+                }
+            } else if (type === 'rating') {
+                const selected =` document.querySelector(input[name="rating-${surveyId}"]:checked)`;
+                if (!selected) {
+                    showMessage('viewerMessage', 'Please select a rating', 'error');
+                    return;
+                }
+                response = parseInt(selected.value);
+            } else if (type === 'multiple') {
+                const selected = `document.querySelector(input[name="choice-${surveyId}"]:checked)`;
+                if (!selected) {
+                    showMessage('viewerMessage', 'Please select an option', 'error');
+                    return;
+                }
+                response = selected.value;
+            } else if (type === 'checkbox') {
+                const selected =` Array.from(document.querySelectorAll(.checkbox-${surveyId}:checked))`
+                    .map(el => el.value);
+                if (selected.length === 0) {
+                    showMessage('viewerMessage', 'Please select at least one option', 'error');
+                    return;
+                }
+                response = selected;
+            }
+
+            surveyResponses[surveyId].push(response);
+            showMessage('viewerMessage', '✓ Response recorded! Thank you.', 'success');
+            
+            // Reset form
+            if (type === 'text') {
+                document.getElementById`(response-${surveyId}).value = '';`
+            } else {
+                document.querySelectorAll`(input[name="choice-${surveyId}"], input[name="rating-${surveyId}"], .checkbox-${surveyId}).forEach(el => el.checked = false)`;
+            }
+
+            displaySurveys();
+        }
+
+        function shareSurvey(surveyId, platform) {
+            const survey = surveys.find(s => s.id === surveyId);
+            const message = `Check out this survey: "${survey.title}". Survey ID: ${survey.id}`;
+            const link = `https://survey-system.com/?id=${survey.id}`;
+
+            switch (platform) {
+                case 'email':
+                    window.location.href` = mailto:?subject=${encodeURIComponent(survey.title)}&body=${encodeURIComponent(message + '\n\n' + link)}`;
+                    break;
+                case 'whatsapp':
+                    window.open`(https://wa.me/?text=${encodeURIComponent(message + ' ' + link)}, '_blank')`;
+                    break;
+                case 'facebook':
+                    window.open`(https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}&quote=${encodeURIComponent(message)}, '_blank')`;
+                    break;
+                case 'twitter':
+                    window.open`(https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(link)}, '_blank')`;
+                    break;
+            }
+        }
+
+        function copySurveyLink(surveyId) {
+            const linkInput = document.getElementById(`link-${surveyId}`);
+            linkInput.select();
+            document.execCommand('copy');
+            showMessage('viewerMessage', '✓ Survey ID copied to clipboard!', 'success');
+        }
+
+        function deleteSurvey(surveyId) {
+            if (confirm('Are you sure you want to delete this survey?')) {
+                surveys = surveys.filter(s => s.id !== surveyId);
+                delete surveyResponses[surveyId];
+                showMessage('viewerMessage', '✓ Survey deleted', 'success');
+                displaySurveys();
+            }
+        }
+
+        function showMessage(elementId, text, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = text;
+            element.className =` message ${type}`;
+            setTimeout(() => {
+                element.className = 'message';
+            }, 3000);
+        }
+
+        // Initial display
+        displaySurveys();
+    </script>
+</body>
+</html>
